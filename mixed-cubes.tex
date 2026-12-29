@@ -2,9 +2,9 @@
 \usepackage[margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
 \usepackage{tikz}
-\definecolor{ink}{HTML}{192A3C}
-\definecolor{marine}{HTML}{006D85}
-\definecolor{rust}{HTML}{A43D16}
+\definecolor{ink}{gray}{0}
+\definecolor{marine}{gray}{0}
+\definecolor{rust}{gray}{0.45}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Mixed cubes and star tilings in Potts lattice gauge theory},pdfauthor={Yitzchak Shmalo}}
 \usepackage[T1]{fontenc}
@@ -25,7 +25,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \title{Mixed cubes and star tilings\\ in Potts lattice gauge theory}
-\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done in research partnership with Axia (BRAG Research Partnership).}}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
 \date{December 2026}
 \begin{document}
 \maketitle
@@ -155,8 +155,8 @@ in temperature, and Theorem~\ref{thm:tail} treats the extra possibilities
 for adjacent cubes when \(k=d-1\). In this case
 Proposition~\ref{prop:bonus} shows that the limiting coefficient
 can strictly exceed the one predicted from dimers alone.
-For example, when \(d=5\) and \(k=2\), the exponent increases from
-\(1/40\) to \(1/20\). For \(k=d-1\) it stays \(1/(2d)\).
+For example, when \(d=5\) and \(k=2\), the exponent \(1/40\) obtained
+in \cite{Potts} improves to \(1/20\). For \(k=d-1\) it stays \(1/(2d)\).
 
 \section{A boundary on the simplex}\label{sec:simplex}
 
@@ -428,8 +428,8 @@ This proves \eqref{eq:support}.
 \foreach \p/\q in {0/0,1/1,2/2,3/2.75,4/3.5,5/4,6/4}
 \fill[ink] (\p,\q) circle (2.2pt);
 \draw[->,ink] (1.85,3.65) node[above] {minimum at each size} -- (2.95,2.9);
-\node[marine] at (5.2,2.5) {\(u_0=2/3\)};
-\node[rust] at (3.85,4.65) {\(u_*=3/4\)};
+\node[ink] at (5.2,2.5) {\(u_0=2/3\)};
+\node[ink] at (3.85,4.65) {\(u_*=3/4\)};
 \draw[->,rust] (3.85,4.4)--(3.85,3.18);
 \end{tikzpicture}
 \caption{The two slopes for facets of a three-dimensional cube.
@@ -658,7 +658,7 @@ one marked face. Marks on the outer boundary are allowed. Define
 \]
 Equivalently,
 \(U=\max\{q^{-s/(dR)}w^{1/R},q^{-k/(dR)}w^{M-1/R}\}\).
-Let \(E(q,v)\) denote the inner supremum in \eqref{eq:epsilon}.
+\phantomsection\label{n:inner}Let \(E(q,v)\) denote the inner supremum in \eqref{eq:epsilon}.
 The exponent in \(U/W\) is piecewise linear in \(u=\log_q v\),
 as illustrated in Figure~\ref{fig:activity}.
 
@@ -702,8 +702,8 @@ In all dimensions,
 \draw[rust,line width=1.45pt] (.75,.375)--(1,.5);
 \fill[marine] (.666667,.166667) circle(2pt);
 \fill[rust] (.75,.375) circle(2pt);
-\node[marine] at (.29,.43) {one open};
-\node[rust] at (.85,.54) {one closed};
+\node[ink] at (.29,.43) {one open};
+\node[ink] at (.85,.54) {one closed};
 \node[below left] at (0,0) {\(0\)};
 \end{tikzpicture}
 \caption{The leading power of \(q^{-1}\) at \(v=q^u\) for \(d=3,k=2\).
@@ -722,7 +722,7 @@ for \(n\ge m\). Each \(C_n\) is positive by restriction of a periodic
 tiling. Taking first the upper limit in \(n\), then the infimum over
 \(m\), proves existence and the lower inequality in \eqref{eq:bracket}.
 
-Let \(T_L\) count complete tilings on the even torus. On its \(k\)-faces
+\phantomsection\label{n:tilings}Let \(T_L\) count complete tilings on the even torus. On its \(k\)-faces
 put independent fair bits. For any set \(Y\) of cubes, require exactly one
 incident marked face at each cube of \(Y\), without prescribing which
 one, and none at any other cube. The probability is
@@ -780,7 +780,7 @@ most \(Uq^{-\gamma}\) by \eqref{eq:support}. For an unmixed cube it
 is at most \(W\). Also \(U\le q^{-g}W\), with equality at \(w=1\).
 
 \subsection{Counting exceptions}
-Let \(Z^{\rm mix}_{L,v,q}\) be the sum over configurations in which
+\phantomsection\label{n:zmix}Let \(Z^{\rm mix}_{L,v,q}\) be the sum over configurations in which
 every cube is mixed. For \(s\ge2\) call a cube good if it has just
 one open or just one closed face. For \(s=1\) call it good only when
 it has one open face. We use this distinction since for \(s\ge2\)
@@ -949,7 +949,7 @@ if it has one closed facet. Write
 \[
  x=(v/q)^{1/2}/U,\qquad y=q^{-Mk/d}v^{M-1/2}/U .
 \]
-Thus \(0<x,y\le1\) and \(\max(x,y)=1\). Let \(D_n(x,y)\) sum
+\phantomsection\label{n:weights}Thus \(0<x,y\le1\) and \(\max(x,y)=1\). Let \(D_n(x,y)\) sum
 \(x^{n_A}y^{n_B}\) over the facet assignments in a closed \(n\)-box
 for which all cubes have type \(A\) or \(B\), and any facet between
 unlike types is open. Here \(n_A,n_B\) count the cubes of each type.
@@ -1244,7 +1244,7 @@ claim.
 \end{proof}
 
 \subsection{Bounds for the two-type entropy}
-We give two refinements of the strict entropy gain. Write \(N=n^d\)
+\phantomsection\label{n:refine}We give two refinements of the strict entropy gain. Write \(N=n^d\)
 and let \(t=\exp(-d\tau)\).
 \begin{proposition}\label{prop:refinedbonus}
 For \(0\le x,y\le1\),
@@ -1366,6 +1366,14 @@ Symbol & Meaning & Section & Page\\
 \(p,p_{\rm mix}\) & Log partition sums per cube & \hyperref[sec:peak]{8} & \hyperref[sec:peak]{p.~\pageref*{sec:peak}}\\
 \(D_n,\sigma\) & Weighted counts for facets & \hyperref[sec:tail]{9} & \hyperref[n:tail]{p.~\pageref*{n:tail}}\\
 \(x_c\) & End of the flat interval & \hyperref[sec:bonus]{9} & \hyperref[sec:bonus]{p.~\pageref*{sec:bonus}}\\
+\(\phi_{L,v,q},Z_{L,v,q}\) & Gibbs weight and its normalising sum & \hyperref[sec:question]{1} & \hyperref[n:measure]{p.~\pageref*{n:measure}}\\
+\(E(q,v)\) & Inner supremum in the uniform bound & \hyperref[sec:profile]{7} & \hyperref[n:inner]{p.~\pageref*{n:inner}}\\
+\(\T_L\), \(T_L\) & Even torus; number of complete tilings on it & \hyperref[sec:profile]{7} & \hyperref[n:tilings]{p.~\pageref*{n:tilings}}\\
+\(Z^{\rm mix}_{L,v,q}\) & Sum over configurations with every cube mixed & \hyperref[sec:profile]{7} & \hyperref[n:zmix]{p.~\pageref*{n:zmix}}\\
+\(t\) & \(\log v\) in Section~8; \(e^{-d\tau}\) in Section~9 & \hyperref[sec:peak]{8} & \hyperref[sec:peak]{p.~\pageref*{sec:peak}}\\
+\(x,y\) & Normalised weights of the two cube types & \hyperref[sec:tail]{9} & \hyperref[n:weights]{p.~\pageref*{n:weights}}\\
+\(n_A,n_B\) & Numbers of cubes of types \(A\) and \(B\) & \hyperref[sec:tail]{9} & \hyperref[n:weights]{p.~\pageref*{n:weights}}\\
+\(c_d\) & Constant in the lower bound for \(\sigma(1,y)\) & \hyperref[sec:tail]{9} & \hyperref[n:refine]{p.~\pageref*{n:refine}}\\
 \bottomrule
 \end{longtable}
 
@@ -1377,6 +1385,8 @@ the Israel Science Foundation (grant 4101/25), and Axia through
 the BRAG Research Partnership. Google Cloud provided education
 credits to the program (credit 530550103).
 
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MB}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MBpaper}, and they work inside the Brain framework~\cite{BF}.
+
 \section*{Code and data availability}
 The arguments are analytic. The accompanying Python source
 \texttt{check\_rank.py} enumerates small simplex families as a check.
@@ -1386,17 +1396,19 @@ The script \texttt{check\_bonus.py} checks the local change in
 dimensions three to six and the separate three-label enumeration.
 The checks use no external data. The source of the preceding paper is at
 \url{https://github.com/yspennstate/potts-gauge-area-perimeter}.
-The project uses Math Brain \cite{MB} and Brain Framework \cite{BF}.
+Math Brain~\cite{MB} is not public; a description of its method is at
+\url{https://github.com/yspennstate/math-brain-public}, and its atlas is at
+\url{https://yspennstate.github.io/math-brain/}. The Brain framework~\cite{BF} is at
+\url{https://github.com/yspennstate/brain-framework-public}.
 The source and computational checks accompany this paper at
 \url{https://github.com/yspennstate/potts-mixed-cubes}.
 
 \section*{Declaration of competing interest}
-The author holds equity in Convex Nexus Capital and has a management role there.
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a broader research project on the use of AI systems
-to prove mathematical results. The author directed the research program.
-An OpenAI Codex session read
+to prove mathematical results. An OpenAI Codex session read
 the predecessor, developed the incidence cut, the comparison of costs by
 submodularity, the lower bound by reversing disjoint stars and the weighted
 count in codimension one, wrote the manuscript and implemented finite
@@ -1404,9 +1416,9 @@ checks. Another Codex session found the direct reflection argument for the
 tiling entropy, the pressure identity and the maximization criterion,
 the component estimate for the uniform error, the three-label
 bound for the weighted count and the proofs of the strict gain and
-flat interval. A separate reader also obtained the component estimate
+flat interval. A separate agent also obtained the component estimate
 by an alternative argument.
-A third proved the factor of two at the ordinary balance independently by
+Another agent proved the factor of two at the ordinary balance independently by
 counting covered vertices. Other Codex sessions checked parts of the proofs
 and the limiting arguments. The finite computations test examples. Duncan and Schweinhart \cite{DS,DS2} develop the
 plaquette representation. The reflection step follows the method
@@ -1415,6 +1427,8 @@ chessboard formulation \cite{Biskup}. The decomposition by corners
 comes from \cite{Potts}. Friedland and Peled \cite{FP} provide context for the entropy
 calculation. The rank gaps, identification of the leading coefficient and the
 temperature estimates are the contributions of this paper.
+Two further agents running Anthropic's Claude checked the proofs, and an agent running Claude prepared the released text.
+The author set the research direction. The author takes full responsibility for the content.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -1449,7 +1463,10 @@ range lattice models}, Comm. Math. Phys. \textbf{62} (1978), 1--34.
 Y.~Shmalo, \emph{Area and perimeter laws for Potts lattice gauge theories
 at large \(q\)}, 2026. \href{https://doi.org/10.5281/zenodo.25738375}{doi:10.5281/zenodo.25738375}.
 \bibitem{MB}
-Y.~Shmalo, \emph{Math Brain}, \url{https://github.com/yspennstate/math-brain-public}.
+Y.~Shmalo, \emph{Math research brain: description of the method with a worked example}, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MBpaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
 \bibitem{BF}
 Y.~Shmalo, \emph{Brain Framework}, \url{https://github.com/yspennstate/brain-framework-public}.
 \end{thebibliography}
