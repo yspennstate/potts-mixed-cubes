@@ -1,0 +1,1456 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{192A3C}
+\definecolor{marine}{HTML}{006D85}
+\definecolor{rust}{HTML}{A43D16}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixed cubes and star tilings in Potts lattice gauge theory},pdfauthor={Yitzchak Shmalo}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\im}{im}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Mixed cubes and star tilings\\ in Potts lattice gauge theory}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A cube in the plaquette random-cluster model is mixed if some of its
+\(k\)-faces are open and others are closed. We find the smallest bound per
+cube for simultaneous mixing on arbitrary finite sets, to
+leading order as the number of states \(q\) tends to infinity.
+For \(2\le k<d\) this bound is
+\(e^\tau q^{-g}(1+O(q^{-g}))\), where
+\(g=\min(k,d-k)/(d\,2^{d-k})\) and \(\tau\) is the entropy per site
+of tilings by the \(2^{d-k}\) cubes incident to a \(k\)-face. For sufficiently large \(q\), the supremum over sets
+is largest at the transition temperature and nowhere else. We also give a relative asymptotic uniform
+in temperature. In codimension one a second weighted count enters the
+description far from the transition. Its limiting pressure has a flat
+interval and is nonanalytic at one endpoint. The proofs use a sharp inequality
+for the image of a simplex boundary, submodularity and reflection
+positivity. All integer group orders are allowed.
+\end{abstract}
+
+\section{Introduction}\label{sec:question}
+The earlier paper \cite{Potts} proved area and perimeter laws for
+large \(q\) using a bound on the probability of simultaneous mixed cubes.
+It obtained the power \(1/(d\,2^{d-k})\) per cube and left its optimality
+open beyond the rank example in codimension one. The simplex argument
+there detects a single extra independent column. To find the correct
+power in general we count how many independent columns, summed over
+the choices of apex, are forced by a nonconstant family. The resulting
+bound for the simplex boundary image is
+\[
+ d\log_q|\operatorname{im}D_{\mathcal I}|-k|\mathcal I|
+       \ \ge\ \min(k,d-k)
+\]
+for every nonempty proper family \(\mathcal I\) of \(k\)-subsets of
+\(\{1,\ldots,d\}\). Its proof uses a cut between consecutive levels
+of the Boolean lattice. We pass to probabilities by the reflection
+method of Fr\"ohlich, Israel, Lieb and Simon \cite{FILS}, in the
+chessboard formulation discussed by Biskup \cite{Biskup}.
+
+The leading coefficient requires a second use of the reflection
+principle. Disseminating the individual patterns loses their compatibility.
+We disseminate the mixed event itself and count its configurations by
+a second reflection argument for independent face marks. The plaquette
+random-cluster representation we use was studied by Duncan and
+Schweinhart \cite{DS,DS2}. They relate plaquette connectivity to Wilson
+variables and analyze the homological transition in the self-dual case.
+Their work on deconfinement \cite{DS3} concerns a different observable.
+Here the event is local, but its probability is optimized over sets of
+arbitrarily many cubes. In codimension one the leading coefficient
+involves dimer entropy. For general methods of computing the entropy
+of local constraints and the related monomer--dimer problem, see
+Friedland and Peled \cite{FP}.
+
+One exceptional \(k\)-face can make \(2^{d-k}\) adjacent \(d\)-cubes mixed.
+Its cost depends on the surrounding phase. In the mostly empty phase the
+defect is an open face, while in the mostly full phase it is a closed one.
+We show that the cheaper of these two changes determines the power in a
+bound uniform over both temperature and the set of cubes. This distinction
+matters already for plaquettes in five dimensions.
+
+\paragraph{Model.}
+\phantomsection\label{n:parameters}
+Fix \(d\ge3\), \(2\le k<d\), and an integer \(q\ge2\).
+Let \(\T_L=(\Z/L\Z)^d\) have its usual cubical cells, with \(L\ge4\) even.
+Write
+\[
+ N=L^d,\quad M=\binom dk,\quad R=2^{d-k},\quad
+ h=\min(k,d-k),\qquad g=\frac{h}{dR}.
+\]
+There are \(MN\) unoriented \(k\)-cells. Each \(d\)-cube has \(MR\)
+\(k\)-faces, and each \(k\)-face belongs to \(R\) cubes.
+Choose a positive orientation for each cell and take coefficients in \(\Z/q\).
+\phantomsection\label{n:measure}
+For \(S\) a subset of the \(k\)-cells, let \(H(S)\) be the image of the
+cellular boundary restricted to the columns in \(S\), and put
+\(r(S)=\log_q|H(S)|\). We use the periodic plaquette random-cluster
+measure
+\begin{equation}\label{eq:weight}
+ \phi_{L,v,q}(S)=\frac{1}{Z_{L,v,q}}\frac{v^{|S|}}{|H(S)|},
+ \qquad v>0.
+\end{equation}
+The open cells are those in \(S\). This is the expansion of the
+\(q\)-state Potts lattice gauge model with \(v=e^\beta-1\), normalized
+by the number of spin configurations. Indeed, the coboundary on \(S\)
+is the transpose of the restricted boundary. The two maps have images
+of the same order by finite abelian group duality. A uniformly chosen
+\((k-1)\)-cochain therefore has zero coboundary on \(S\) with probability
+\(1/|H(S)|\). See Duncan and Schweinhart \cite{DS,DS2} for the
+plaquette model and its relation to gauge theory.
+
+\phantomsection\label{n:epsilon}
+For a nonempty finite \(X\subset\Z^d\), let \(B_X\) be the event that
+each cube with lower vertex in \(X\) has both an open and a closed \(k\)-face.
+We identify \(X\) with its image on the torus for large \(L\). Define
+\begin{equation}\label{eq:epsilon}
+ E_{d,k}(q)=\sup_{v>0}\ \sup_{0<|X|<\infty}\
+      \limsup_{\substack{L\to\infty\\ L\ {\rm even}}}
+                    \phi_{L,v,q}(B_X)^{1/|X|}.
+\end{equation}
+Here \(v\) and \(X\) are fixed in the inner limit. All logarithms without
+a subscript are natural.
+
+\begin{theorem}\label{thm:main}
+For each \(d,k\) as above and every integer \(q\ge2\),
+\begin{align}
+ E_{d,k}(q)\ \le\
+ &MR\left(q^{-k/(dR)}+q^{-(d-k)/(dR)}\right)\notag\\
+ &+\bigl(2^{MR}-2-2MR\bigr)q^{-2g}.\label{eq:upper}
+\end{align}
+As \(q\) tends to infinity through the integers,
+\begin{equation}\label{eq:sharp}
+ M^{1/2^d}
+ \ \le\ \liminf q^{g}E_{d,k}(q)
+ \ \le\ \limsup q^{g}E_{d,k}(q)
+ \ \le\ (1+\mathbf 1_{\{2k=d\}})MR .
+\end{equation}
+In particular \(-\log E_{d,k}(q)/\log q\to g\).
+\end{theorem}
+
+Theorem~\ref{thm:profile} identifies the limit in \eqref{eq:sharp}
+as a tiling entropy in exponential form, with relative error
+\(O_{d,k}(q^{-g})\). The last term in \eqref{eq:upper} reflects
+a sharp factor of two for every pattern having at least two faces
+of each status. Proposition~\ref{prop:pressure} locates the maximum
+in temperature, and Theorem~\ref{thm:tail} treats the extra possibilities
+for adjacent cubes when \(k=d-1\). In this case
+Proposition~\ref{prop:bonus} shows that the limiting coefficient
+can strictly exceed the one predicted from dimers alone.
+For example, when \(d=5\) and \(k=2\), the exponent increases from
+\(1/40\) to \(1/20\). For \(k=d-1\) it stays \(1/(2d)\).
+
+\section{A boundary on the simplex}\label{sec:simplex}
+
+\phantomsection\label{n:simplex}
+Let \([d]=\{1,\ldots,d\}\) and let \(\cI\) be a family of \(k\)-subsets
+of \([d]\). On a basis vector \(I=\{i_1<\cdots<i_k\}\in\cI\), set
+\[
+ D_{\cI} I=\sum_{\ell=1}^k(-1)^{\ell-1}
+       (I\setminus\{i_\ell\}),\qquad
+ s(\cI)=\log_q|\im D_{\cI}|.
+\]
+The rows are all \((k-1)\)-subsets and the coefficients are again in
+\(\Z/q\).
+
+\begin{lemma}\label{lem:sharp}
+If \(\cI\) is nonempty and proper, then
+\begin{equation}\label{eq:cut}
+               d\,s(\cI)-k|\cI|\ \ge\ h.
+\end{equation}
+The minimum is \(h\). A singleton has left side \(d-k\), and a family
+missing just one member has left side \(k\). The empty and complete
+families have left side zero.
+\end{lemma}
+
+\begin{proof}
+Let \(m_i\) count the members of \(\cI\) containing \(i\).
+In their boundary columns, the rows obtained by deleting \(i\) form
+a signed identity matrix. In particular \(s(\cI)\ge m_i\).
+
+Call \(i\) defective if there is a member \(J\) avoiding \(i\) and a
+\((k-1)\)-subset \(A\subset J\) for which \(A\cup\{i\}\notin\cI\).
+Then row \(A\) is zero in all the columns containing \(i\) and has
+entry \(1\) or \(-1\) in column \(J\). Appending that row and column to
+the signed identity gives a triangular block with unit diagonal entries.
+Thus \(s(\cI)\ge m_i+1\), also when \(q\) is composite. If every
+vertex is defective, summing over \(i\) proves the stronger bound \(d\)
+in \eqref{eq:cut}.
+
+Otherwise fix a vertex \(i\) without a defect. On the ground set
+\([d]\setminus\{i\}\) take the bipartite inclusion graph with levels
+\(k-1\) and \(k\). Mark the lower vertices
+\(U=\{A:A\cup\{i\}\in\cI\}\) and the upper vertices
+\(V=\{J\in\cI:i\notin J\}\).
+Every neighbor of \(V\) belongs to \(U\). The set \(U\cup V\) is nonempty
+and proper, and its edge boundary has size
+\[
+ (d-k)|U|-k|V|=d\,m_i-k|\cI|.
+\]
+The graph is connected since two lower vertices differing by one
+exchange have a common upper neighbor, and each upper vertex has
+a lower neighbor.
+
+Choose a crossing edge \(A,B=A\cup\{b\}\). Pair \(h-1\) different
+elements \(a\in A\) with \(h-1\) different elements \(c\) outside \(B\)
+in the ground set. The two available counts are \(k-1\) and \(d-k-1\).
+Using \(+\) and \(-\) for insertion and deletion, each pair gives a path
+\[
+ A,\quad A+c,\quad A-a+c,\quad A-a+c+b,\quad A-a+b,\quad B.
+\]
+Different paths have disjoint internal vertices, as one sees by
+tracking \(b\) and the element outside \(B\). Together with the chosen
+edge they give \(h\) edge-disjoint paths between opposite sides of the
+cut. Its size is at least \(h\), proving \eqref{eq:cut}.
+Figure~\ref{fig:paths} shows the construction for \(k=3\).
+
+A single column has image of order \(q\). For the complete family the
+columns containing any fixed \(i\) span all the others, by applying
+the identity \(\partial^2=0\) to each \(k\)-set enlarged by \(i\).
+Consequently \(s=\binom{d-1}{k-1}\). Removing one column preserves the
+image by the same identity, since the omitted set can be enlarged by
+some vertex. These observations give the asserted values.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.42cm,y=.89cm,every node/.style={font=\small}]
+\draw[ink,line width=1.0pt] (0,0)--(5,0);
+\draw[marine,line width=1.1pt] (0,0)--(1,1)--(2,1)--(3,1)--(4,1)--(5,0);
+\draw[rust,line width=1.1pt] (0,0)--(1,-1)--(2,-1)--(3,-1)--(4,-1)--(5,0);
+\foreach \p/\lab in {0/12,5/123}
+\node[draw=ink,fill=white,rounded corners=2pt,inner sep=4pt] at (\p,0) {\(\lab\)};
+\foreach \p/\lab in {1/124,2/24,3/234,4/23}
+\node[draw=marine,fill=white,inner sep=3pt,rounded corners=2pt] at (\p,1) {\(\lab\)};
+\foreach \p/\lab in {1/125,2/15,3/135,4/13}
+\node[draw=rust,fill=white,inner sep=3pt,rounded corners=2pt] at (\p,-1) {\(\lab\)};
+\node[above=1pt] at (2.5,0) {one inclusion};
+\end{tikzpicture}
+\caption{Three edge-disjoint paths for \(d=6,k=3\), with apex \(6\)
+removed. A word denotes the set of its digits. Every cut separating
+\(12\) and \(123\) meets the direct edge and both five-edge paths.}
+\label{fig:paths}
+\end{figure}
+
+\section{From one cube to the torus}\label{sec:torus}
+
+\phantomsection\label{n:corner}
+For each vertex \(x\) let \(\cI_x\) be the directions of the open
+\(k\)-cells with lower corner \(x\). The corner estimate of \cite{Potts}
+is
+\begin{equation}\label{eq:corner}
+ r(S)\ge\sum_x s(\cI_x)-C L^{d-1},
+ \qquad C=d\binom{d-1}{k-1}.
+\end{equation}
+To see this, discard columns whose lower corner has any coordinate
+\(L-1\). Order the remaining corners by coordinate sum. Each column
+has entries at its own corner and at later corners. Its block at its own
+corner is the simplex boundary up to sign. Projection onto the earliest
+row block has image the corresponding diagonal image and kernel
+containing the images of all later columns. Iteration gives the product
+lower bound on orders. At most \(dL^{d-1}\) corner contributions were
+discarded, each at most \(\binom{d-1}{k-1}\). In particular
+\begin{equation}\label{eq:bulk}
+ r(S)\ge (k/d)|S|-C L^{d-1}
+\end{equation}
+for every configuration.
+
+\phantomsection\label{n:pattern}
+A pattern \(P\) specifies the open faces of the unit cube. Reflect it
+across the integer coordinate planes to obtain the periodic configuration
+\(S_P\). The reflected specifications agree on common faces. Each vertex
+\(z\) of the original cube now represents the \(N/2^d\) corners \(x\)
+of parity \(z\). The family at any such corner consists of the
+directions of the open faces incident to \(z\). The next section
+estimates the average contribution of these families.
+
+\section{Which patterns minimize the cost?}\label{sec:affine}
+
+There is a second balance point in this problem. The empty and the full
+cube balance at the scale \(v=q^{k/d}\). Among mixed cubes the two
+single-exception patterns balance at the scale \(v=q^{u_*}\).
+To control all temperatures we need a gap at the latter point, which
+coincides with the first only when \(d=2k\).
+
+\phantomsection\label{n:affine}
+Write \(s=d-k\), \(J=MR\), \(u_0=k/d\), and
+\[
+ u_*=\frac{Jk/d-1}{J-2},\qquad
+ \gamma=\frac{\min(u_*,1-u_*)}{R}=\frac{Jh/d-1}{(J-2)R}>0 .
+\]
+Let \(D\) denote the set of \(J\) faces of a cube. For \(P\subset D\)
+write \(\cI_z(P)\) for its incident directions at vertex \(z\), and put
+\[
+ b(P)=2^{-k}\sum_z s(\cI_z(P)),\qquad f_u(P)=b(P)-u|P|.
+\]
+Thus \(b(D)=Ju_0\). A single open face has cost \(1-u\), and a
+single closed face has cost \(J(u_0-u)+u\). Their costs agree at \(u_*\).
+See Figure~\ref{fig:slopes} for the smallest example.
+
+\begin{lemma}\label{lem:affine}
+For \(u=u_0\) and for \(u=u_*\),
+\[
+ \min_{2\le |P|\le J-2} f_u(P)
+ = \min\{2(1-u),\, J(u_0-u)+2u\}.
+\]
+Consequently, for every real \(u\) and every such pattern,
+\begin{equation}\label{eq:support}
+ f_u(P)\ \ge\ \min\{1-u,J(u_0-u)+u\}+R\gamma .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function \(b\) is submodular. At each corner, the images for two
+families sum to the image for their union, and their intersection contains
+the image for the common columns. Taking logarithms in the subgroup
+order formula proves the assertion. Both \(P\mapsto f_u(P)\) and
+\(P\mapsto f_u(D\setminus P)\) are therefore submodular and invariant
+under the symmetries of the cube.
+
+Among minimizers in the stated range for either of these two functions,
+take one, \(P\), of smallest size \(m\). Their minima agree and \(m\le J/2\).
+Two distinct symmetry images of \(P\) have at most one face in common.
+Indeed, if they shared two, their intersection and union would both be
+in range. Submodularity for the chosen function would make the
+intersection a smaller minimizer.
+
+Let \(H\) be the set of coordinates whose bit flips preserve \(P\).
+Any coordinate used as a direction by two faces of \(P\) belongs to
+\(H\), since its flip fixes both faces. If any direction set \(I\)
+uses a coordinate outside \(H\), then \(H\subset I\). Otherwise a flip
+in \(H\setminus I\) would give two faces using that outside coordinate.
+We analyze these consequences for the cost of \(P\) and of its complement.
+
+\smallskip\noindent
+\emph{At most \(k\) invariant flips.}
+If \(|H|=k\), the faces are parallel. If \(|H|<k\), their direction
+sets consist of \(H\) together with pairwise disjoint nonempty sets
+of further coordinates. At each vertex the selected columns are
+independent with unit pivots. In the latter case keep a private
+coordinate and delete some other one, possible since \(k\ge2\).
+Thus \(b(P)=m\).
+
+For the complement, an omitted column is spanned if it can be enlarged
+by one coordinate without encountering another omitted column in the
+resulting simplex. This follows by the boundary relation used in
+Lemma~\ref{lem:sharp}. Failure is possible only for \(|H|=k-1\)
+when all \(s+1\) extensions of \(H\) occur at that vertex. In that case
+all but one omitted column can be recovered after restoring one, so
+the loss at the vertex is at most one. The common intersection of
+the \(s+1\) faces has at most \(2^{k-1}\) vertices. Hence
+\(b(D)-b(D\setminus P)=0\) except possibly when \(m=s+1\), and even
+then it is at most \(1/2\). For \(s\ge2\) this loss is covered by
+\((s-1)u\ge1/2\). For \(s=1\), the two possible values of \(u\) are
+\(k/(k+1)\) and \(1-1/(2k)\). Direct substitution gives
+\(J(u_0-u)+2u-1/2\ge2(1-u)\) in both cases.
+
+\smallskip\noindent
+\emph{More than \(k\) invariant flips, but fewer than \(d\).}
+Every direction set lies in \(H\). Take a selected face with directions
+\(I\), a coordinate \(i\in H\setminus I\) and one \(j\notin H\).
+The selected faces include all its translates by flips in
+\(H\setminus I\). If there were two or more such free flips, at least
+two translates would have equal fixed bits at \(i,j\). Swapping \(i,j\)
+would fix these faces and so preserve \(P\). This is impossible since
+a coordinate permutation preserving \(P\) must preserve \(H\).
+Thus \(|H|=k+1\) and \(s\ge2\).
+
+For each \(I\), only one assignment of bits outside \(H\) can occur.
+If two occurred, each would allow a choice of bit at \(i\) matching
+its bit at \(j\), giving the same contradiction. The only possible
+dependence at a corner is the full boundary on \(H\). For this to occur,
+all \(k+1\) directions must occur in the same slice, giving
+\(m=2(k+1)\) and at most \(2^{k+1}\) corners of loss one. Hence
+\(f_u(P)\ge 2(1-u)\), using \(k(1-u)\ge1\) when \(s\ge2\).
+For the complement, enlarge each omitted column by a coordinate outside
+\(H\) to recover it. There is no loss.
+
+\smallskip\noindent
+\emph{All flips invariant.}
+The pattern is a union of full orientation classes. Any permutation
+preserving one selected direction set preserves \(P\), since it
+preserves at least \(R\ge2\) selected faces as a set. If two direction
+sets are distinct and not complementary, their setwise stabilizers
+generate all coordinate permutations. Indeed, the transpositions within
+the two parts of the first cut, together with one crossing transposition
+from the second cut, generate the symmetric group. This would give
+\(P=D\). The remaining possibilities are one direction set or two
+complementary ones. Their columns are independent at each corner, and
+each omitted column can be enlarged avoiding the other. Thus again
+\(b(P)=m\) and \(b(D\setminus P)=b(D)\).
+
+For clarity, at \(u=u_*\) the two arithmetic inequalities used
+when \(s\ge2\) reduce to
+\[
+ J\big((2s-3)k-s\big)\ge2d(s-2),\qquad
+ J\big((k-1)s-k\big)\ge d(k-2).
+\]
+Both follow from \(J\ge d2^s\), since the bracketed terms are at
+least \(3(s-2)\) and \(k-2\), respectively. At \(u=u_0\) they follow
+from \(k,s\ge2\).
+In every case the chosen minimum is at least the stated value. Two
+parallel faces and their complement attain the two costs.
+At \(u_*\), the difference between this minimum and the common
+single-exception cost is \(\min(u_*,1-u_*)\).
+For \(u\le u_*\) subtract the one-open cost from \(f_u(P)\), and for
+\(u\ge u_*\) subtract the one-closed cost. The resulting difference
+is minimized at \(u_*\), since \(2\le|P|\le J-2\).
+This proves \eqref{eq:support}.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.68cm,every node/.style={font=\small}]
+\draw[->,ink] (0,0)--(6.65,0) node[right] {\(|P|\)};
+\draw[->,ink] (0,0)--(0,4.85) node[left] {\(b(P)\)};
+\foreach \j in {1,2,3,4,5,6} \draw (\j,.07)--(\j,-.07) node[below] {\(\j\)};
+\foreach \j in {1,2,3,4} \draw (-.07,\j)--(.07,\j) node[left=3pt] {\(\j\)};
+\draw[marine,densely dashed,line width=.9pt] (0,0)--(6,4);
+\draw[rust,line width=1.15pt] (1,1)--(5,4);
+\foreach \p/\q in {0/0,1/1,2/2,3/2.75,4/3.5,5/4,6/4}
+\fill[ink] (\p,\q) circle (2.2pt);
+\draw[->,ink] (1.85,3.65) node[above] {minimum at each size} -- (2.95,2.9);
+\node[marine] at (5.2,2.5) {\(u_0=2/3\)};
+\node[rust] at (3.85,4.65) {\(u_*=3/4\)};
+\draw[->,rust] (3.85,4.4)--(3.85,3.18);
+\end{tikzpicture}
+\caption{The two slopes for facets of a three-dimensional cube.
+The dashed line joins the empty and full patterns. The solid line
+joins the single exceptions. At each intermediate size \(2,3,4\)
+the minimum lies \(1/4\) above the solid line. For \(j\) missing
+facets, the maximum number of full vertices is \(2^{3-j}\) for
+\(1\le j\le3\) and zero for \(j>3\).}
+\label{fig:slopes}
+\end{figure}
+
+\begin{proposition}\label{prop:rank}
+For a mixed pattern \(P\),
+\[
+ r(S_P)\ \ge\ \frac kd |S_P| + N a(P)-C L^{d-1},
+ \qquad
+ a(P)=
+ \begin{cases}
+ (d-k)/(dR)&\text{one open face},\\
+ k/(dR)&\text{one closed face},\\
+ 2g&\text{otherwise}.
+ \end{cases}
+\]
+The two single-face coefficients are asymptotically exact for fixed
+\(d,k,q\).
+\end{proposition}
+\begin{proof}
+Sum \eqref{eq:corner} over parity classes, using
+\(\sum_x |\cI_x|=|S_P|\). The excess per cube before the surface
+correction is at least \(f_{u_0}(P)/R\) since each corner appears
+\(N/2^d\) times. Apply Lemma~\ref{lem:affine} and the single-exception
+costs preceding it.
+
+For one open face, \(|S_P|=N/R\) and \(r(S_P)\le|S_P|\).
+For one closed face, \(MN-|S_P|=N/R\) and
+\(r(S_P)\le (N-1)\binom{d-1}{k-1}\). For the latter formula, write
+\(r_j\) for the base-\(q\) logarithm of the order of the full torus
+\(j\)-boundary image. Since the \(j\)-th homology of the torus over
+\(\Z/q\) has order \(q^{\binom dj}\), counting chains gives
+\(r_j+r_{j+1}=(N-1)\binom dj\), with \(r_0=0\). Thus
+\(r_k=(N-1)\binom{d-1}{k-1}\). The upper and lower bounds agree
+after division by \(N\) and passage to the limit.
+\end{proof}
+
+\section{A uniform upper bound}\label{sec:upper}
+We give the reflection argument to specify how overlapping faces are
+handled. This is the chessboard method of \cite{FILS,Biskup}, applied
+as in \cite{Potts}. Give pairs \((\sigma,S)\) weight \(v^{|S|}\) if the
+coboundary of the \((k-1)\)-cochain \(\sigma\) vanishes on \(S\), and zero
+otherwise. Its marginal on \(S\) is \eqref{eq:weight}. Reflect in two
+opposite coordinate planes through lattice vertices. Condition on all
+spins and all face statuses contained in these planes. The two halves
+are conditionally independent and reflected copies, since each remaining
+constraint lies on one side and the shared factors are fixed.
+Reflection transports oriented cochains with the induced signs and
+commutes with the coboundary. It fixes the cells lying in the planes
+pointwise.
+
+A label specifies an event on a cube in its reflected coordinates.
+Write \(p(P)\) for the probability of satisfying the same label \(P\)
+at every cube. For a single pattern this is \(\phi_{L,v,q}(S_P)\).
+The wildcard imposes no constraint and has \(p=1\).
+We consider finite label sets for which \(p(P)>0\). The probability of simultaneously meeting the labels
+\(P_x\) is at most
+\begin{equation}\label{eq:chess}
+                        \prod_x p(P_x)^{1/N}.
+\end{equation}
+Indeed, maximize the ratio to this product over all labelings.
+Conditional Cauchy--Schwarz bounds the square of any ratio by the
+product of the ratios obtained by reflecting either half onto the other.
+The denominators factor exactly, because reflection preserves the
+labels in reflected coordinates. Thus each reflected half of a maximizer
+is again a maximizer. Starting with one cube, reflect a constant-label
+rectangle across a side, keeping the half containing the rectangle.
+This doubles its length in that direction while the length is at most
+\(L/2\). When it exceeds \(L/2\), keep a half of length \(L/2\) inside
+the run and fill the direction. Iterating over the coordinates gives a
+constant maximizing labeling. Its ratio is one, proving \eqref{eq:chess}.
+
+\phantomsection\label{n:w}
+Put \(w=vq^{-k/d}\). The empty and full configurations give
+\(Z_{L,v,q}\ge\max(1,w^{MN})\). By Proposition~\ref{prop:rank},
+\[
+ p(P)\le\frac{w^{|S_P|} q^{-Na(P)+C L^{d-1}}}{\max(1,w^{MN})}
+       \le q^{-Na(P)+C L^{d-1}}
+\]
+for each mixed pattern. Sum \eqref{eq:chess} over the mixed labels
+on \(X\), with wildcards elsewhere. There are \(MR\) choices of a
+single open face and \(MR\) choices of a single closed face.
+Taking the \(|X|\)-th root and letting \(L\to\infty\) proves
+\eqref{eq:upper}. The last inequality of \eqref{eq:sharp} follows.
+
+\section{The obstruction from a block of cubes}\label{sec:lower}
+
+A face is called preferred open for \(w>1\) and preferred closed for
+\(w<1\). We first show that all the faces of any fixed block have the
+preferred status with high probability in the iterated limit.
+
+\begin{lemma}\label{lem:entropy}
+Fix \(w\in(0,\infty)\setminus\{1\}\) and take \(v=wq^{k/d}\).
+Let \(D\) count faces of the nonpreferred status. Then
+\[
+ \lim_{q\to\infty}\limsup_{L\to\infty}
+           \frac{\E_{\phi_{L,v,q}}D}{MN}=0.
+\]
+\end{lemma}
+\begin{proof}
+Write \(\mathcal H\) for the entropy of the random set \(S\).
+By \eqref{eq:bulk} and the same two terms of the partition sum,
+\begin{align*}
+ MN(\log w)_+ &\le \log Z_{L,v,q}
+   =\mathcal H+\E\bigl[|S|\log v-r(S)\log q\bigr]\\
+ &\le \mathcal H+\E|S|\log w+ C L^{d-1}\log q.
+\end{align*}
+Hence \(\E D\,|\log w|\le\mathcal H+C L^{d-1}\log q\).
+
+Let \(p\) be the probability that a given cube is mixed. The entropy of
+the set of mixed cubes is at most \(N H_2(p)\), by subadditivity, where
+\(H_2(u)=-u\log u-(1-u)\log(1-u)\) with the continuous endpoint values.
+Conditional on a set of \(m\) mixed cubes, one can describe the
+configuration by at most \(MRm\) face bits and one bit for each
+component of the remaining nearest-neighbor cube graph. Adjacent unmixed
+cubes agree because they share a \(k\)-face. Removing \(m\) vertices
+from the connected graph leaves at most \(1+2dm\) components. Thus
+\[
+   \frac{\mathcal H}{N}\le H_2(p)+
+       \bigl((MR+2d)p+1/N\bigr)\log 2.
+\]
+The upper bound already proved gives \(\limsup_L p=O_{d,k}(q^{-g})\).
+First let \(L\) and then \(q\) tend to infinity. The entropy per site
+vanishes, proving the lemma.
+\end{proof}
+
+\phantomsection\label{n:star}
+The star of a \(k\)-face is the set of its \(R\) incident cubes.
+For a fixed finite \(X\) write \(T(X)\) for the number of partitions of
+its cubes into such stars. We count the specifying faces. For example,
+a single star admits a partition using its central face.
+Figure~\ref{fig:stars} shows how the direction of the central face
+may vary within a partition.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.94cm,every node/.style={font=\small}]
+\foreach \shift in {0,4.7}{
+\begin{scope}[xshift=\shift cm]
+\foreach \x in {0,1.65}\foreach \y in {0,1.65}
+\draw[ink!40] (\x,\y)--++(.65,.48);
+\draw[ink!45] (0,0) rectangle (1.65,1.65) (.65,.48) rectangle (2.30,2.13);
+\ifdim\shift pt=0pt
+\foreach \y in {0,1.65}{
+\draw[marine,line width=2.3pt] (0,\y)--++(1.65,0);
+\draw[marine,line width=2.3pt] (.65,\y+.48)--++(1.65,0);}
+\node[below] at (1.15,-.12) {one orientation};
+\else
+\foreach \y in {0,1.65} \draw[marine,line width=2.3pt] (0,\y)--++(1.65,0);
+\foreach \x in {.65,2.30} \draw[rust,line width=2.3pt] (\x,.48)--++(0,1.65);
+\node[below] at (1.15,-.12) {two orientations};
+\fi
+\foreach \x in {0,1.65}\foreach \y in {0,1.65}{
+\fill[ink] (\x,\y) circle(2.1pt);
+\fill[ink] (\x+.65,\y+.48) circle(2.1pt);}
+\end{scope}}
+\end{tikzpicture}
+\caption{Two star partitions of a \(2\times2\times2\) array when
+\(k=2\). Vertices stand for cubes, and a heavy edge marks the shared
+facet of the two cubes it joins. The count \(T(X)\) includes both
+partitions even though only the left one uses parallel facets.}
+\label{fig:stars}
+\end{figure}
+
+\begin{proposition}\label{prop:tiling}
+For any fixed nonempty \(X\) admitting a star partition,
+\[
+                 \liminf_{q\to\infty} q^g E_{d,k}(q)
+                        \ \ge\ T(X)^{1/|X|}.
+\]
+\end{proposition}
+\begin{proof}
+Take \(w>1\) if \(k\le d-k\), and \(0<w<1\) otherwise.
+By the lemma and the transitivity of the torus symmetries on \(k\)-faces,
+the event \(A\) that all faces of all cubes in \(X\) have preferred
+status satisfies
+\(\lim_{q\to\infty}\liminf_{L\to\infty}\phi_{L,v,q}(A)=1\).
+
+For a partition, reverse the status of each of its \(|X|/R\) specifying
+faces. This is an injection from \(A\) into \(B_X\), since each cube
+has precisely one reversed face. Distinct partitions give disjoint
+images, as the reversed faces can be read off inside \(X\). Closing a
+face costs a weight ratio at least \(1/v\) by monotonicity of the image.
+Opening a face gives a ratio at least \(v/q\) since adding a column
+enlarges the image by a factor at most \(q\). Multiplying the successive
+ratios gives
+\[
+ \phi_{L,v,q}(B_X)\ \ge\
+ T(X)\phi_{L,v,q}(A)
+ \bigl(\min(w,w^{-1})q^{-h/d}\bigr)^{|X|/R}.
+\]
+Take roots, let \(L\) and then \(q\) tend to infinity, and finally
+let \(w\) approach one from the chosen side.
+\end{proof}
+
+For \(X=\{0,1\}^d\), select any \(k\) coordinate directions. The
+\(2^k\) faces parallel to these directions, with complementary
+coordinates fixed at \(1\) and the other lower coordinates in
+\(\{0,1\}\), give a partition. There are \(M\) choices of directions.
+Proposition~\ref{prop:tiling} proves the first inequality of
+\eqref{eq:sharp}, completing the proof of Theorem~\ref{thm:main}.
+
+\section{Star tilings and the temperature profile}\label{sec:profile}
+
+We now apply the chessboard estimate to the event of being mixed
+itself. This retains the compatibility between the exceptional faces
+of neighboring cubes. The remaining count has a simple geometric
+interpretation. A complete star is a tile with side two in \(s\)
+directions and side one in the remaining \(k\).
+
+\phantomsection\label{n:profile}
+In the closed box \([0,n]^d\), let \(C_n\) count sets of marked
+\(k\)-faces such that each of the \(n^d\) unit cubes contains exactly
+one marked face. Marks on the outer boundary are allowed. Define
+\[
+ \tau=\lim_{n\to\infty}n^{-d}\log C_n,\qquad
+ W=\max(1,w^M),\qquad
+ U=\max\big\{(v/q)^{1/R},\,q^{-Mk/d}v^{M-1/R}\big\}.
+\]
+Equivalently,
+\(U=\max\{q^{-s/(dR)}w^{1/R},q^{-k/(dR)}w^{M-1/R}\}\).
+Let \(E(q,v)\) denote the inner supremum in \eqref{eq:epsilon}.
+The exponent in \(U/W\) is piecewise linear in \(u=\log_q v\),
+as illustrated in Figure~\ref{fig:activity}.
+
+\begin{theorem}\label{thm:profile}
+The entropy \(\tau\) exists and satisfies
+\begin{align}
+ e^\tau &=\sup_{0<|Y|<\infty} T(Y)^{1/|Y|},\label{eq:shape}\\
+ 0 &\le n^{-d}\log C_n-\tau
+ \le M n^{-s}\big((n+1)^s-(n-1)^s\big)\log 2 .\label{eq:bracket}
+\end{align}
+There is a constant \(C=C(d,k)\) such that, for all \(v>0\) and integers
+\(q\ge2\),
+\begin{equation}\label{eq:profile}
+ \frac{U/W}{1+Cq^{-g}}\le e^{-\tau} E(q,v)
+ \le \frac UW+Cq^{-2g}.
+\end{equation}
+For \(s\ge2\) we also have the relative estimate
+\begin{equation}\label{eq:relative}
+ E(q,v)=e^\tau \frac UW\big(1+O_{d,k}(q^{-\gamma})\big)
+ \qquad (0<v<\infty) .
+\end{equation}
+For \(s=1\), the same approximation holds with relative error
+\(O_d(q^{-g/2})\) for \(v\le q^{(u_0+u_*)/2}\).
+In all dimensions,
+\begin{equation}\label{eq:exact}
+ E_{d,k}(q)=e^\tau q^{-g}\big(1+O_{d,k}(q^{-g})\big).
+\end{equation}
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=9cm,y=5.9cm,every node/.style={font=\small}]
+\draw[->,ink] (0,0)--(1.055,0) node[right] {\(u\)};
+\draw[->,ink] (0,0)--(0,.614);
+\node[right] at (0,.595) {\(-\log_q(U/W)\)};
+\foreach \u/\y/\name in {0.666667/.166667/{2/3},0.75/.375/{3/4},1/.5/1}{
+\draw[ink!55,dashed] (\u,0) node[below,ink] {\(\name\)}--(\u,\y);}
+\foreach \y/\name in {0.166667/{1/6},0.375/{3/8},0.5/{1/2}}{
+\draw[ink!55,dotted] (0,\y) node[left,ink] {\(\name\)}--(.67,\y);}
+\draw[marine,line width=1.45pt] (0,.5)--(.666667,.166667)--(.75,.375);
+\draw[rust,line width=1.45pt] (.75,.375)--(1,.5);
+\fill[marine] (.666667,.166667) circle(2pt);
+\fill[rust] (.75,.375) circle(2pt);
+\node[marine] at (.29,.43) {one open};
+\node[rust] at (.85,.54) {one closed};
+\node[below left] at (0,0) {\(0\)};
+\end{tikzpicture}
+\caption{The leading power of \(q^{-1}\) at \(v=q^u\) for \(d=3,k=2\).
+The minimum occurs at the ordinary balance \(u_0=2/3\).
+The change of slope at \(u_*=3/4\) separates the two single-exception
+costs. This graph shows the exponent, without the bounded coefficient.}
+\label{fig:activity}
+\end{figure}
+
+\subsection{Tilings on arbitrary finite sets}
+Partition the \(n\)-box into boxes of side \(m\) and leftover strips.
+Recording restrictions to these boxes and all faces meeting a leftover
+cube gives
+\(\log C_n\le\lfloor n/m\rfloor^d\log C_m+O_d(mn^{d-1})\)
+for \(n\ge m\). Each \(C_n\) is positive by restriction of a periodic
+tiling. Taking first the upper limit in \(n\), then the infimum over
+\(m\), proves existence and the lower inequality in \eqref{eq:bracket}.
+
+Let \(T_L\) count complete tilings on the even torus. On its \(k\)-faces
+put independent fair bits. For any set \(Y\) of cubes, require exactly one
+incident marked face at each cube of \(Y\), without prescribing which
+one, and none at any other cube. The probability is
+\(2^{-MN}T_L(Y)\), where \(T_L(Y)\) counts partitions of \(Y\) into
+complete stars. The homogeneous probabilities are \(2^{-MN}T_L\)
+and \(2^{-MN}\). Conditioning on the plane bits gives the same
+reflection argument as in Section~\ref{sec:upper}. Thus
+\begin{equation}\label{eq:tilingchess}
+ T_L(Y)\le T_L^{|Y|/N}.
+\end{equation}
+Cutting open the torus gives \(T_L\le C_L\). For any fixed finite
+\(Y\subset\Z^d\), translation into a sufficiently large torus preserves
+its star partitions. Thus \(T(Y)\le e^{\tau|Y|}\).
+
+There are \(b_n=M n^k((n+1)^s-(n-1)^s)\) faces lying in the outer
+boundary of the box. Fix a set of marked boundary faces occurring in at
+least \(2^{-b_n} C_n\) assignments. Remove all cubes incident to those
+marks. Every remaining marked face has its complete star in the set
+\(Y\) of remaining cubes. Different assignments give different tilings
+there, so \(2^{-b_n}C_n\le T(Y)\le e^{\tau n^d}\), with
+\(T(\varnothing)=1\). This proves \eqref{eq:bracket}. For large \(n\)
+the set \(Y\) is nonempty since at most \(Rb_n\) cubes were removed.
+Using \(|Y|\le n^d\) gives the reverse inequality in \eqref{eq:shape}.
+
+\subsection{An energy bound for arbitrary configurations}
+For a configuration \(S\), let \(P_x\) be its pattern at cube \(x\).
+The following consequence of the corner estimate allows us to count
+patterns without reflecting each one separately.
+\begin{equation}\label{eq:oriented}
+ r(S)\ \ge\ R^{-1}\sum_x b(P_x)-O_d(L^{d-1}) .
+\end{equation}
+In a closed box the same inequality holds without the surface term.
+
+Indeed, use the corner estimate in each of the \(2^d\) choices of
+coordinate signs. In a box use all lower corners in the chosen ordering,
+including boundary vertices. At each vertex the directions present form
+a family of subsets of \([d]\), with some directions possibly absent.
+Keep only the initial corners of unit cubes, dropping nonnegative terms.
+Each such family consists exactly of the open faces of that cube through
+its initial corner. Averaging over signs gives every corner of every
+cube weight \(2^{-d}=2^{-k}/R\). On the torus the estimate
+\eqref{eq:corner} incurs the stated surface error before averaging.
+
+Write \(u=\log_q v\). Each open face of a torus is counted \(R\)
+times. Hence its configuration weight is bounded by
+\[
+ v^{|S|}q^{-r(S)}
+ \le q^{O_d(L^{d-1})}\prod_x q^{-f_u(P_x)/R}.
+\]
+For the free box of side \(n\), an additional factor
+\(\exp\{O_{d,v}(n^{d-1})\}\) suffices because only boundary faces
+have fewer than \(R\) incidences. For a mixed cube the local weight
+is at most \(U\), and if it has at least two of each status it is at
+most \(Uq^{-\gamma}\) by \eqref{eq:support}. For an unmixed cube it
+is at most \(W\). Also \(U\le q^{-g}W\), with equality at \(w=1\).
+
+\subsection{Counting exceptions}
+Let \(Z^{\rm mix}_{L,v,q}\) be the sum over configurations in which
+every cube is mixed. For \(s\ge2\) call a cube good if it has just
+one open or just one closed face. For \(s=1\) call it good only when
+it has one open face. We use this distinction since for \(s\ge2\)
+a shared facet contains \(\binom{d-1}{k}2^{s-1}\ge3\)
+faces, so adjacent good cubes must be of the same type. When \(s=1\)
+a shared facet is itself the only common face.
+
+Specify the \(b\) remaining cubes and their patterns. There are at
+most \(1+2db\) connected components of good cubes, each determined up to
+its type and its exceptional faces. Starting at a good cube, follow
+its exceptional face around its star. Any other good cube reached by
+steps within the star has the same exceptional face. Either the whole
+star consists of such cubes or the starting cube lies within graph
+distance \(s\) of a bad cube. Record the subset of good cubes in
+incomplete stars and their patterns. Together with component types
+and bad patterns this gives at most \(2C_d^b\) choices after specifying
+the bad set, since the union of those neighborhoods has size at most
+\(C_d b\). What remains is a set \(Y\) partitioned by complete stars.
+These have at most \(T_L\) choices by \eqref{eq:tilingchess}.
+
+Divide the local weights by \(W\). A good cube costs at most \(U/W\).
+For a bad cube, the ratio \(w^{|P|/R}/W\le1\) and
+Lemma~\ref{lem:affine} at \(u_0\) give a bound \(q^{-2g}\).
+For \(s=1\) this also covers a single closed face, since \(k\ge2\).
+Thus
+\[
+ \frac{Z^{\rm mix}_{L,v,q}}{W^N}\le
+ 2T_L q^{O_d(L^{d-1})}
+ \sum_{b=0}^N\binom Nb (U/W)^{N-b}(C_d q^{-2g})^b .
+\]
+For \(s\ge2\) the term \(q^{-2g}\) can also be replaced by
+\((U/W)q^{-\gamma}\) using \eqref{eq:support}.
+For \(s=1\) and \(u\le(u_*+u_0)/2\), the ratio of the one-closed
+weight to the one-open weight is
+\(q^{-(J-2)(u_*-u)/R}\le q^{-(k-1)g/2}\).
+Here \(\gamma=1/(4k)\ge g/2\), proving the other relative bound.
+
+Apply \eqref{eq:chess} directly to the event that a cube is mixed.
+Its reflected copies require every cube to be mixed, so
+\[
+ \phi_{L,v,q}(B_X)^{1/|X|}
+ \le \bigl(Z^{\rm mix}_{L,v,q}/Z_{L,v,q}\bigr)^{1/N}.
+\]
+Use \(Z_{L,v,q}\ge W^N\), \(T_L\le C_L\), and let \(L\) tend to
+infinity. This proves the upper bounds in the theorem.
+
+\subsection{A matching lower bound inside a box}
+Let \(B\) consist of the \(k\)-faces in the closed box \([0,n]^d\).
+Given an exterior set \(O\) of open cells in a much larger torus, the
+conditional weight of \(S\subset B\) is proportional to
+\begin{equation}\label{eq:conditional}
+ v^{|S|}q^{-r(S)}\, |H(S)\cap H(O)|.
+\end{equation}
+This follows from the order formula for the sum of two finite subgroups.
+Every vector in the intersection is supported on \((k-1)\)-faces in the
+boundary of the box. The last factor is therefore between \(1\) and
+\(q^{O_d(n^{d-1})}\), uniformly in the exterior.
+
+In the free box the unrestricted partition sum satisfies
+\begin{equation}\label{eq:ordinary}
+ Z_n\le W^{n^d}\exp\{O_{d,v}(n^{d-1})\}
+               (1+C_d q^{-g})^{n^d}.
+\end{equation}
+Indeed, record the mixed cubes and their patterns. Adjacent unmixed
+cubes have the same status, so \(m\) mixed cubes leave at most
+\(1+2dm\) further bits to choose. Use the local bounds \(U\le Wq^{-g}\)
+and \(W\), then sum over the set of mixed cubes.
+
+In the numerator choose the single-exception type giving \(U\) and
+use all \(C_n\) assignments of exceptional faces. Each assignment has
+\(n^d/R+O_d(n^{d-1})\) exceptional faces by incidence counting.
+For open exceptions use \(r(S)\le |S|\). For closed exceptions embed
+the box in the torus of side \(2\lceil(n+2)/2\rceil\) and bound
+\(r(S)\) by the log image size of its full boundary,
+at most \(\binom{d-1}{k-1}n^d+O_d(n^{d-1})\).
+Either choice gives weight at least
+\(U^{n^d}\exp\{-O_{d,q,v}(n^{d-1})\}\).
+
+The resulting lower bound holds uniformly in \(O\). For fixed \(n\),
+take the periodic limit superior. Then take the \(n^d\)-th root and
+send \(n\) to infinity. This yields the lower bound in \eqref{eq:profile}.
+Since \(U/W\le q^{-g}\) with equality at \(w=1\), the uniform
+asymptotic \eqref{eq:exact} follows. This proves
+Theorem~\ref{thm:profile}.
+
+\section{Where the uniform bound is attained}\label{sec:peak}
+
+For \(t=\log v\), let \(p(t)\) and \(p_{\rm mix}(t)\) be the limiting
+log partition sums per cube in the closed box with free boundary, without
+and with the requirement that every cube be mixed. We keep \(q\) fixed.
+
+\begin{proposition}\label{prop:pressure}
+Both limits exist and
+\[
+ \log E(q,e^t)=p_{\rm mix}(t)-p(t).
+\]
+Suppose the one-sided slopes of \(p\) at \(t_c\) satisfy
+\[
+ p'_-(t_c)<1/R,\qquad p'_+(t_c)>M-1/R .
+\]
+Then \(E(q,e^t)\) is strictly increasing up to \(t_c\) and strictly
+decreasing thereafter. In particular the unique maximizer for sufficiently
+large \(q\) is the transition activity \(e^{t_c}\) of \cite{Potts}.
+\end{proposition}
+
+\begin{proof}
+Use \(Z_n\) for either box sum. The logarithm divided by \(n^d\)
+is bounded on both sides. A configuration opening all faces of one
+orientation and no others gives the lower bound, since \(r(S)\le |S|\).
+For the upper comparison split the \(n\)-box into boxes of side \(m\)
+and leftover strips. Write \(S_i\) for the restriction to the closed
+boxes. Project each local boundary onto its rows off the box walls.
+No other box has entries on these rows, and a column shared by two
+boxes vanishes there. Thus the projected images are independent, and
+\[
+ r(S)\ge\sum_i r(S_i)-O_d(n^d/m).
+\]
+Here deleting a row costs at most one in logarithmic image size.
+The difference between \(|S|\) and \(\sum_i|S_i|\) is bounded in
+absolute value by \(O_d(n^d/m+mn^{d-1})\). Restrictions preserve the
+mixed requirement, and at most \(O_d(mn^{d-1})\) additional bits specify
+the leftover cells. Summing over independent choices of restrictions
+therefore gives
+\[
+ \limsup_{n\to\infty} n^{-d}\log Z_n
+ \le m^{-d}\log Z_m+O_{d,q,v}(1/m).
+\]
+Take \(m\) along a subsequence realizing the lower limit.
+
+The ordinary torus pressure is \(p(t)\). Indeed, deleting the
+\(O_d(L^{d-1})\) faces in the seams of the torus and in the outer walls of
+the box leaves the same off-seam cells. Off-seam columns have the same incidence
+entries up to the identification of seam rows, which changes the logarithmic
+image sizes by at most \(O_d(L^{d-1})\). The addition of any one column changes the
+unrestricted log sum by at most \(\log(1+v)\). For the mixed sums,
+cutting the seams and duplicating their faces injects torus configurations
+into box configurations. The weights change by at most a factor
+\(\exp\{O_{d,q,v}(L^{d-1})\}\) in either direction by the same row and
+column bounds. Direct dissemination of the mixed event gives the
+upper bound \(p_{\rm mix}(t)-p(t)\) on \(\log E(q,e^t)\).
+For the reverse bound use \eqref{eq:conditional} on an \(n\)-box inside
+a larger torus. The logarithm of the probability of a fully mixed box
+differs from the difference of the box log sums by at most
+\(O_d(n^{d-1}\log q)\). Send \(L\) and then \(n\) to infinity.
+
+In a mixed box each cube sees at least one open and one closed face.
+Thus \(|S|\ge n^d/R\) and \(|S|\le |B|-n^d/R\), where \(B\) is its
+set of \(k\)-faces. Every secant slope of \(p_{\rm mix}\) belongs to
+\([1/R,M-1/R]\). Convexity of \(p\) proves the assertions under the
+slope hypotheses. By convexity the one-sided derivatives are limits of derivatives at differentiability points from their respective sides. The phase-density bounds in \cite[section \emph{One transition}]{Potts} give \(p'_-(t_c)\le M\eta\) and
+\(p'_+(t_c)\ge M(1-\eta)\) with \(\eta\to0\) for fixed \(d,k\).
+For sufficiently large \(q\) these imply both strict inequalities.
+\end{proof}
+
+\section{The second balance in codimension one}\label{sec:tail}
+When \(s=1\) the \(k\)-faces are facets. Adjacent cubes can then
+have opposite types of single exception. At the scale \(q^{u_*}\)
+neither type may be discarded. We describe the coefficient by
+a weighted count with a local restriction. Theorems~\ref{thm:profile}
+and~\ref{thm:tail} together give relative error \(O_{d,k}(q^{-\gamma})\)
+at all activities, using the appropriate count in each dimension.
+
+\phantomsection\label{n:tail}
+Call a cube of type \(A\) if it has one open facet and of type \(B\)
+if it has one closed facet. Write
+\[
+ x=(v/q)^{1/2}/U,\qquad y=q^{-Mk/d}v^{M-1/2}/U .
+\]
+Thus \(0<x,y\le1\) and \(\max(x,y)=1\). Let \(D_n(x,y)\) sum
+\(x^{n_A}y^{n_B}\) over the facet assignments in a closed \(n\)-box
+for which all cubes have type \(A\) or \(B\), and any facet between
+unlike types is open. Here \(n_A,n_B\) count the cubes of each type.
+The outer facets are free. Put
+\(\sigma(x,y)=\lim_{n\to\infty}n^{-d}\log D_n(x,y)\).
+
+\begin{theorem}\label{thm:tail}
+For \(k=d-1\), the limit exists and
+\begin{equation}\label{eq:tailbracket}
+ 0\le n^{-d}\log D_n(x,y)-\sigma(x,y)
+       \le C_d/n .
+\end{equation}
+Uniformly over all \(v>0\), as \(q\to\infty\),
+\begin{equation}\label{eq:tail}
+ E(q,v)=\frac{U}{W}\exp\{\sigma(x,y)\}
+ \big(1+O_d(q^{-\gamma})\big),
+\end{equation}
+where \(\gamma=1/(4(d-1))\).
+\end{theorem}
+
+\begin{proof}
+The tilings of the type with weight one give \(D_n\ge C_n\ge1\).
+Restriction to disjoint boxes gives existence and the first inequality
+as for \(C_n\). For the reverse bound, fix all outer facet statuses
+and the types of the cubes touching the boundary to retain at least
+\(2^{-C_d n^{d-1}}D_n\) in weight. In a box of side \(mn\) choose
+independently one such assignment in each box of side \(n\), reflecting
+alternate boxes in each coordinate. The shared statuses agree and
+adjacent cubes across a seam have the same type. This is an injection
+and weights multiply. Taking \(m\) to infinity gives \eqref{eq:tailbracket}.
+
+For a mixed configuration in the closed box, connect adjacent cubes
+when their common facet is closed. Call a component free if it has no
+closed facet on the outer boundary. Let \(c\) be the number of free
+components. We claim that
+\begin{equation}\label{eq:dualrank}
+                       r(S)=|S|-c .
+\end{equation}
+Indeed, in a contractible box each \((d-1)\)-cycle is the boundary
+of a unique \(d\)-chain. Such a boundary is supported on the open
+facets precisely when the coefficients are constant on each component
+and zero on the components that are not free. There are \(q^c\)
+choices, even for composite \(q\).
+
+Let \(b\) count cubes of neither type, and let \(\ell\) count closed
+facets joining types \(A\) and \(B\). Write \(o_z\) for the number
+of open facets at cube \(z\). In the present case
+\(\gamma=1/(4(d-1))\). We claim
+\begin{equation}\label{eq:allocation}
+ c+\gamma(b+\ell)
+ \le \frac{n_B}{2}+\gamma\sum_{z\ \text{not of type }B}(o_z-1).
+\end{equation}
+Attach weight \(1/2\) to each \(B\) cube and \(\gamma(o_z-1)\)
+to each other cube. Subtract \(\gamma\) at each of the \(b\) cubes,
+and at the \(B\) endpoint of each of the \(\ell\) facets. These
+endpoints are distinct, since a \(B\) cube has just one closed facet.
+All remaining weights are nonnegative. We show that they sum to at
+least one on each free component.
+
+A free component consisting only of \(B\) cubes is a pair and has
+weight one. In any other free component delete all \(B\) cubes, which
+are leaves, adding their weights to their neighbors. At a remaining
+cube write \(r\) for its degree after deletion and \(j\) for the
+number of deleted neighbors. Thus \(o_z=2d-r-j\) and \(r+j\ge2\).
+For each of the \(2^d\) sign vectors \(\omega\), select one remaining
+cube maximizing \(\omega\cdot z\), breaking ties arbitrarily.
+A cube with opposite remaining neighbors cannot be selected. At any
+other cube the \(r\) remaining neighbors use distinct axes, and each forces one
+sign. Its fraction of selections is therefore at most \(2^{-r}\).
+
+At a cube of neither type with \(j\ge1\), the deleted neighbors alone
+give \(j/2\ge 2^{-r}\), using \(j\ge2\) if \(r=0\).
+If \(j=0\), a selected cube of neither type has \(2\le r\le d\).
+Its weight \(\gamma(2d-2-r)\) is at least \(2^{-r}\), since
+\(2^r(2d-2-r)\) is nondecreasing for \(2\le r\le d\) and
+\(4(2d-4)\ge4(d-1)\). A selected \(A\) cube has
+\(j=2d-1-r\ge d-1\), and hence weight \((1/2-\gamma)j\).
+This is at least \(1/2\) for \(r\ge1\) and exceeds one for \(r=0\).
+Summing over the remaining cubes proves \eqref{eq:allocation}.
+
+By \eqref{eq:dualrank}, the configuration weight is
+\((v/q)^{|S|}q^c\). Use \(|S|=\frac12\sum_z o_z+O_d(n^{d-1})\).
+A type \(A\) cube contributes \(Ux\) to the first factor and a
+type \(B\) cube contributes \(Uyq^{-1/2}\). For a cube of neither
+type one has
+\[
+ \log_q U-(u-1)o_z/2 \ \ge\ \gamma(o_z-1).
+\]
+Indeed the left side is the maximum of two affine functions of
+\(u\), one decreasing and one increasing. The minimum occurs at
+\(u_*=1-1/(2(d-1))\). Using \eqref{eq:allocation} gives
+\begin{equation}\label{eq:penalty}
+ v^{|S|}q^{-r(S)}
+ \le \exp\{O_{d,q,v}(n^{d-1})\}
+ U^{n^d}x^{n_A}y^{n_B}q^{-\gamma(b+\ell)} .
+\end{equation}
+
+For a lower bound take the assignments counted by \(D_n\).
+Every type \(B\) cube whose closed facet is internal belongs to a
+free pair. Consequently \(c\ge n_B/2-O_d(n^{d-1})\).
+Using \eqref{eq:dualrank} and counting open incidences gives
+\(p_{\rm mix}(\log v)\ge\log U+\sigma(x,y)\).
+
+For the upper bound let \(Z\) consist of the \(b\) cubes and the
+type \(B\) endpoints of the \(\ell\) facets. These endpoints are
+distinct since a type \(B\) cube has just one closed facet. Thus
+\(|Z|=b+\ell\). Drop the factors \(x,y\) at these sites. This can
+only enlarge the weight.
+
+Give each facet one of three labels, open, closed of type \(A\),
+or closed of type \(B\). Define a local function \(G\) equal to
+\(x\) if exactly one facet is open and the others are closed of type
+\(A\), equal to \(y\) if exactly one facet is closed of type \(B\)
+and the others are open, and zero otherwise. Use \(G\) at every
+cube off \(Z\) and the constant one on \(Z\). Assign each closed
+facet the type of any endpoint off \(Z\), choosing \(A\) if there is
+none. This is consistent by the definition of \(Z\). Forgetting the
+types of closed facets recovers the original assignment. Thus, for
+fixed \(Z\), the sum of the products of local functions over all
+labelings bounds the remaining weighted count from above.
+
+To estimate that sum, embed the box in an arbitrarily large even
+torus with independent uniform facet labels. The Cauchy--Schwarz
+argument for \eqref{eq:chess} applies unchanged to products of
+nonnegative local functions. With \(G\) at every site the product
+has expectation \(3^{-dL^d}D_L^{\rm per}(x,y)\), where the periodic
+count \(D_L^{\rm per}\le D_L\) by cutting open the torus. Indeed each
+allowed assignment has exactly one labeling. With \(G\) only at
+the \(n^d-|Z|\) specified sites, the other factors being one,
+chessboard and \(L\to\infty\) give the expectation bound
+\[
+ \big(3^{-d}e^{\sigma(x,y)}\big)^{n^d-|Z|}.
+\]
+The number of facets in the box is \(d n^d+d n^{d-1}\). Passing back
+from expectation to sum therefore gives at most
+\(3^{d n^{d-1}+d|Z|}e^{n^d\sigma(x,y)}\), since \(\sigma\ge0\).
+Insert this in \eqref{eq:penalty} and sum over \(Z\). In the volume
+limit,
+\[
+ 0\le p_{\rm mix}(\log v)-\log U-\sigma(x,y)
+       \le\log(1+3^d q^{-\gamma}).
+\]
+The empty and full terms and \eqref{eq:ordinary} put the ordinary
+pressure between \(\log W\) and \(\log W+\log(1+C_d q^{-g})\).
+Proposition~\ref{prop:pressure} gives \eqref{eq:tail} since
+\(\gamma\le g\). All constants after the volume limit are
+independent of \(v\).
+\end{proof}
+
+\paragraph{An example.}
+For \(d=3\) the box of side two gives
+\[
+ D_2(x,y)=19116(x^8+y^8)+2592x^7 y+1236x^6 y^2+714x^4 y^4.
+\]
+This can be computed by fixing the twelve internal facets first.
+At a cube with zero or one of its three internal facets open, only type
+\(A\) is possible. At a cube with two or three open, only \(B\) is
+possible. Discard assignments with a closed interface, then choose
+the three outer statuses at each cube independently subject to its type.
+The positive mixed coefficients record configurations unavailable
+in a single tiling phase. They do not by themselves prove a strict
+inequality between the limiting entropies.
+
+\subsection{A flat interval and a strict entropy gain}\label{sec:bonus}
+At the second balance the coefficient cannot be obtained by counting
+only the two homogeneous types. In this subsection \(s=1\), so that
+the star tilings are dimer coverings. At \(x=0\) or \(y=0\), use \(0^0=1\). The proof
+of \eqref{eq:tailbracket} still applies since the assignments of
+the type with weight one have positive total weight.
+
+\begin{proposition}\label{prop:bonus}
+For \(0\le y\le1\) one has
+\[
+ \sigma(1,y)\ \ge\ \tau+c_d\log(1+y^2),\qquad
+ c_d=\frac{(2d)^{-4\cdot 8^{d-1}}}{4\cdot 5^{d-1}}.
+\]
+There is a number \(x_c\in[(2d)^{-3},1)\) such that
+\(\sigma(x,1)=\tau\) for \(0\le x\le x_c\) and
+\(\sigma(x,1)>\tau\) for \(x_c<x\le1\).
+In particular \(\sigma(x,1)\) is not real analytic at \(x_c\).
+\end{proposition}
+
+\begin{proof}
+Consider a uniform dimer covering on an even torus. Its logarithmic
+count per site tends to \(\tau\). Indeed, cutting gives the upper bound,
+and the fair-bit chessboard inequality for any fixed region \(Y\) gives
+the reverse bound by \eqref{eq:shape}. The dimer measure is reflection
+positive across the planes between sites, since conditional on the
+crossing dimers the two halves are independent reflected copies.
+Thus a prescription in one half holds together with its reflection
+with probability at least the square of its own probability.
+
+A site is matched in the positive first direction with probability
+\(1/(2d)\). Reflect across that facet, and double once more in the
+same axis, obtaining four sites paired consecutively. Double three
+times in each transverse direction. On a sufficiently large even torus
+this prescribes a rectangular block of volume \(4\cdot8^{d-1}\) with
+all dimers parallel to the first axis. Its probability is at least
+\((2d)^{-4\cdot8^{d-1}}\). The same bound holds for its restriction to
+\[
+ Q=\{0,1,2,3\}\times\{-2,-1,0,1,2\}^{d-1}.
+\]
+The prescribed dimers in \(Q\) join first coordinates \(0,1\) and
+\(2,3\) at every transverse position.
+
+Start with the all-\(A\) configuration with these dimers as open facets.
+In any occurrence of the prescription in \(Q\), put type \(B\) at
+\((1,0)\) and \((2,0)\), with their common facet closed. Open every
+other facet of these two cubes. Their outside neighbors are distinct
+and now have their sole open facet. In each end slice \(0,3\) pair
+all remaining transverse vectors using their first nonzero coordinate,
+pairing \(-2\) with \(-1\) and \(1\) with \(2\). In the two middle
+slices pair equal transverse vectors across the slices, omitting the
+center and its transverse nearest neighbors. Use these pairs as open
+facets and close all other facets in the block. No facet crossing the
+outer boundary changes, and every interface between unlike types is open.
+Figure~\ref{fig:gadget} gives the three-dimensional example.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.435cm,y=.435cm,every node/.style={font=\small}]
+\foreach \l in {0,1,2,3}{
+\begin{scope}[xshift=\l*2.6cm]
+\draw[ink!15,step=.435cm] (-2.07,-2.07) grid (2.07,2.07);
+\node[below] at (0,-2.35) {slice \(\l\)};
+\ifnum\l=0\def\endslice{1}\else\ifnum\l=3\def\endslice{1}\else\def\endslice{0}\fi\fi
+\ifnum\endslice=1
+\foreach \b in {-2,...,2}\foreach \a in {-2,1}
+\draw[marine,line width=1.8pt] (\a,\b)--++(1,0);
+\foreach \b in {-2,1} \draw[marine,line width=1.8pt] (0,\b)--++(0,1);
+\foreach \a in {-2,...,2}\foreach \b in {-2,...,2}
+\fill[ink] (\a,\b) circle(1.45pt);
+\fill[white] (0,0) circle(3.4pt);
+\draw[rust,line width=1pt] (0,0) circle(2.9pt);
+\else
+\foreach \a in {-2,...,2}\foreach \b in {-2,...,2}{
+\pgfmathtruncatemacro{\dist}{abs(\a)+abs(\b)}
+\ifnum\dist>1
+\draw[marine,fill=white,line width=.85pt] (\a,\b) circle(2.35pt);
+\fi}
+\foreach \a/\b in {-1/0,1/0,0/1,0/-1}{
+\draw[rust,line width=1.8pt] (0,0)--(\a,\b);
+\fill[ink] (\a,\b) circle(1.45pt);}
+\fill[rust] (-.2,-.2) rectangle (.2,.2);
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{The local change for \(d=3\), shown by slices perpendicular
+to the first axis. The two central squares have type \(B\) and share a
+closed facet. Segments indicate open facets in a slice. The hollow
+circles in slices \(1,2\) pair across the slices. Each end circle joins the
+adjacent central square by an open facet. Every ordinary site has just
+one open facet.}
+\label{fig:gadget}
+\end{figure}
+
+Take disjoint translates on a rectangular grid. If a covering has
+\(K\) occurrences on this grid, one may change any subset of them.
+The resulting configurations determine both the changed blocks, by
+their type \(B\) sites, and the original covering. Their weights sum to
+\((1+y^2)^K\). The expected number of occurrences divided by the volume
+has lower limit at least \(c_d\), by translation invariance. Jensen's
+inequality, followed by cutting the torus open, proves the first bound.
+
+For the second assertion consider the closed box and let \(a\) be the
+number of type \(A\) cubes. Every nearest-neighbor component of these
+cubes meets the boundary. Otherwise an \(A\) cube of largest coordinate
+sum in the component would have \(d\) increasing neighbors of type \(B\)
+and therefore at least \(d\) open facets. Choose a boundary root for
+each component. Recording the set of roots and, in their fixed order,
+the sizes of their components costs \(\exp(o(n^d))\) choices, uniformly
+in \(a\), since there are \(O_d(n^{d-1})\) roots. A traversal of a
+spanning tree in each component now specifies the set in at most
+\((2d)^{2a}\) ways. Record the open direction at each of these sites
+in at most \((2d)^a\) ways.
+
+Record also the type \(B\) cubes with their sole closed facet on the
+outer boundary, and those facets, in \(\exp(O_d(n^{d-1}))\) ways.
+All remaining \(B\) cubes pair by their closed facets, so the number
+of completions is at most \(e^{\tau(n^d-a)}\) by \eqref{eq:shape}.
+Consequently
+\[
+ D_n(x,1)\le \exp\{\tau n^d+o(n^d)\}
+                  \sum_{a=0}^{n^d}\big((2d)^3 x\big)^a .
+\]
+The all-\(B\) assignments give the opposite entropy bound. Equality
+follows for \(x\le (2d)^{-3}\). Finally \(\sigma(x,1)\) is nondecreasing
+and is Lipschitz with constant one in \(\log x\) for positive \(x\), by
+comparing the weights termwise. At \(x=1\) the first bound is strict
+relative to \(\tau\). Continuity and the identity theorem give the
+claim.
+\end{proof}
+
+\subsection{Bounds for the two-type entropy}
+We give two refinements of the strict entropy gain. Write \(N=n^d\)
+and let \(t=\exp(-d\tau)\).
+\begin{proposition}\label{prop:refinedbonus}
+For \(0\le x,y\le1\),
+\begin{align*}
+ 0\le\sigma(1,y)-\tau &\le d\log(1+e^{-2\tau}y^2),\\
+ 0\le\sigma(x,1)-\tau &\le \max\{0,\log x+2\log(1+t)\}.
+\end{align*}
+At \(x=0\) use \(\log 0=-\infty\).
+Thus the strict gain at small \(y\) is of order \(y^2\), and the
+flat interval extends at least to \((1+e^{-d\tau})^{-2}\).
+\end{proposition}
+
+\begin{proof}
+First record the types of the boundary sites and the outer facets.
+This costs \(\exp\{O_d(n^{d-1})\}\) choices. Each \(B\) site with
+an interior closed facet pairs with another \(B\) site. Record the
+resulting set of \(m\) edges. These pairs and the boundary data
+determine the entire set of \(B\) sites. At each \(A\) site neighboring
+a \(B\) site the unique open facet is forced. After removing these sites
+and the \(A\) sites opening outwards, the remaining \(A\) sites pair
+by their open facets. By \eqref{eq:shape} they contribute at most
+\(\exp(\tau(N-2m))\) choices. The weight is at most \(y^{2m}\).
+Summing over subsets of at most \(dN\) possible edges gives the first
+upper bound.
+
+For the other inequality, fix the set of \(a\) sites of type \(A\).
+Let \(h\) count the interior edges joining different types. They
+consume \(h\) distinct \(A\) sites, since each has just one open facet.
+The remaining internal pairs of both types lie on two determined
+disjoint sets. By \eqref{eq:shape} their combined number is at most
+\(\exp(\tau(N-h))\).
+
+To sum this estimate over choices of the \(A\) set, choose a signed
+coordinate direction \(e\) in which at most \(h/(2d)\) edges run
+from \(A\) to \(B\), and fix a perpendicular signed coordinate direction
+\(f\). Each interior \(A\) site points to the next site in direction
+\(e\) if it is of type \(A\), and otherwise to the one in direction
+\(f\). This last site must be of type \(A\), since the edge toward
+\(e\) is already open. Boundary \(A\) sites do not point. The arrows
+increase the scalar product with \(e+f\), so they form a forest
+rooted at the \(r\) boundary \(A\) sites. If \(m\) arrows use \(f\), then \(m\le h/(2d)\).
+
+Read the forest from its known roots in a fixed traversal order,
+recording at each vertex whether there is a child from direction
+\(-e\) and whether there is a child from direction \(-f\).
+These two strings of \(a\) bits determine the set. The first has
+\(r+m\) zeros and the second has \(m\) ones. Since
+\(e^{-\tau h}\le t^{2m}\), charge a factor \(t\) for each zero of
+the first string and each one of the second. Allowing all strings
+bounds the sum of \(e^{-\tau h}\) by
+\(2d\,t^{-r}(1+t)^{2a}\). Here \(2d\) allows for the choice of \(e\),
+with \(f\) fixed given \(e\), and \(r=O_d(n^{d-1})\).
+Consequently
+\[
+ D_n(x,1)\le e^{\tau N+O_d(n^{d-1})}
+        \sum_{a=0}^N \big(x(1+t)^2\big)^a .
+\]
+The lower bounds follow by using one type throughout.
+\end{proof}
+
+Since Proposition~\ref{prop:bonus} bounds the gain at \(x=y=1\) below by
+\(c_d\log2\), the endpoint of the flat interval satisfies
+\[
+ (1+e^{-d\tau})^{-2}\le x_c\le 2^{-c_d}<1 .
+\]
+The upper bound follows by replacing every weight at \(x=1\) by at
+least \(x^N\) times its old value. Tiling disjoint transverse unit
+squares of four sites in either direction gives
+\(\tau\ge(\log 2)/4\). Thus \(x_c\) tends to one as \(d\) tends to
+infinity. The two bounds at small \(y\) and convexity in \(\log y\)
+also imply strict increase of \(\sigma(1,y)\) on \((0,1]\).
+Indeed a constant interval would, by convexity and monotonicity, extend
+to \(y=0\) and contradict the positive lower bound for every \(y>0\).
+
+The nonanalyticity at \(x_c\) concerns the limiting weighted count. It does
+not imply a second thermodynamic transition for any fixed \(q\).
+
+\section{Open problems}\label{sec:questions}
+
+\begin{enumerate}
+\item What is the next term of \(E_{d,k}(q)\) after the tiling
+contribution? The cost of a single bad cube alone cannot answer this
+question. Such a cube changes the allowable tilings around it, and the
+unrestricted pressure also enters at the order of our error bound.
+\item How does \(\sigma(x,1)\) leave its plateau at \(x_c\)?
+The two estimates in Propositions~\ref{prop:bonus}
+and~\ref{prop:refinedbonus} locate an interval containing \(x_c\).
+They do not decide whether the right derivative at \(x_c\) is positive.
+\item What is the best power in \eqref{eq:tail}? The comparison
+replaces exceptional sites by unconstrained labels. This ignores any
+additional loss caused by interactions between these sites and
+the surrounding dimer coverings.
+\item What does a typical configuration look like inside a large
+mixed box at coexistence? A pressure estimate determines its exponential
+weight, but leaves room for several different limiting tiling measures.
+\item For which smaller values of \(q\) is a maximum of \(E(q,v)\)
+still at a transition? The proof via secant slopes requires a sufficiently
+large jump in the ordinary density.
+\end{enumerate}
+\section*{Notation}
+\begin{longtable}{@{}p{.16\linewidth}p{.47\linewidth}p{.17\linewidth}p{.11\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\(d,k,q\) & Dimension, cell degree and group order & \hyperref[sec:question]{1} & \hyperref[n:parameters]{p.~\pageref*{n:parameters}}\\
+\(N,M,R\) & Number of cubes, directions and cubes per face & \hyperref[sec:question]{1} & \hyperref[n:parameters]{p.~\pageref*{n:parameters}}\\
+\(h,g\) & Minimum of the two degrees and probability exponent & \hyperref[sec:question]{1} & \hyperref[n:parameters]{p.~\pageref*{n:parameters}}\\
+\(S,H(S),r(S)\) & Open cells, boundary image and log order & \hyperref[sec:question]{1} & \hyperref[n:measure]{p.~\pageref*{n:measure}}\\
+\(B_X,E_{d,k}\) & Joint mixed event and optimal bound & \hyperref[sec:question]{1} & \hyperref[n:epsilon]{p.~\pageref*{n:epsilon}}\\
+\(D_{\cI},s(\cI)\) & Simplex boundary and its log image size & \hyperref[sec:simplex]{2} & \hyperref[n:simplex]{p.~\pageref*{n:simplex}}\\
+\(\cI_x\) & Directions of open cells at a corner & \hyperref[sec:torus]{3} & \hyperref[n:corner]{p.~\pageref*{n:corner}}\\
+\(P,S_P\) & Cube pattern and its reflection extension & \hyperref[sec:torus]{3} & \hyperref[n:pattern]{p.~\pageref*{n:pattern}}\\
+\(s,J,u_0,u_*\) & Codimension, faces and balance exponents & \hyperref[sec:affine]{4} & \hyperref[n:affine]{p.~\pageref*{n:affine}}\\
+\(b,f_u,\gamma\) & Local rank, cost and margin & \hyperref[sec:affine]{4} & \hyperref[n:affine]{p.~\pageref*{n:affine}}\\
+\(w\) & Activity divided by \(q^{k/d}\) & \hyperref[sec:upper]{5} & \hyperref[n:w]{p.~\pageref*{n:w}}\\
+\(T(X)\) & Number of star partitions & \hyperref[sec:lower]{6} & \hyperref[n:star]{p.~\pageref*{n:star}}\\
+\(C_n,\tau,U,W\) & Star count, entropy and local weights & \hyperref[sec:profile]{7} & \hyperref[n:profile]{p.~\pageref*{n:profile}}\\
+\(p,p_{\rm mix}\) & Log partition sums per cube & \hyperref[sec:peak]{8} & \hyperref[sec:peak]{p.~\pageref*{sec:peak}}\\
+\(D_n,\sigma\) & Weighted counts for facets & \hyperref[sec:tail]{9} & \hyperref[n:tail]{p.~\pageref*{n:tail}}\\
+\(x_c\) & End of the flat interval & \hyperref[sec:bonus]{9} & \hyperref[sec:bonus]{p.~\pageref*{sec:bonus}}\\
+\bottomrule
+\end{longtable}
+
+\section*{Acknowledgments and funding}
+The research program received support from the European Research Council
+under the European Union's Horizon Europe research and innovation
+program (grant agreement No.~101041711), Convex Nexus Capital,
+the Israel Science Foundation (grant 4101/25), and Axia through
+the BRAG Research Partnership. Google Cloud provided education
+credits to the program (credit 530550103).
+
+\section*{Code and data availability}
+The arguments are analytic. The accompanying Python source
+\texttt{check\_rank.py} enumerates small simplex families as a check.
+The script \texttt{check\_facets.py} tests the component
+inequality and evaluates \(D_2\) by two methods for \(d=3\).
+The script \texttt{check\_bonus.py} checks the local change in
+dimensions three to six and the separate three-label enumeration.
+The checks use no external data. The source of the preceding paper is at
+\url{https://github.com/yspennstate/potts-gauge-area-perimeter}.
+The project uses Math Brain \cite{MB} and Brain Framework \cite{BF}.
+The source and computational checks accompany this paper at
+\url{https://github.com/yspennstate/potts-mixed-cubes}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on the use of AI systems
+to prove mathematical results. The author directed the research program.
+An OpenAI Codex session read
+the predecessor, developed the incidence cut, the comparison of costs by
+submodularity, the lower bound by reversing disjoint stars and the weighted
+count in codimension one, wrote the manuscript and implemented finite
+checks. Another Codex session found the direct reflection argument for the
+tiling entropy, the pressure identity and the maximization criterion,
+the component estimate for the uniform error, the three-label
+bound for the weighted count and the proofs of the strict gain and
+flat interval. A separate reader also obtained the component estimate
+by an alternative argument.
+A third proved the factor of two at the ordinary balance independently by
+counting covered vertices. Other Codex sessions checked parts of the proofs
+and the limiting arguments. The finite computations test examples. Duncan and Schweinhart \cite{DS,DS2} develop the
+plaquette representation. The reflection step follows the method
+of Fr\"ohlich, Israel, Lieb and Simon \cite{FILS} in Biskup's
+chessboard formulation \cite{Biskup}. The decomposition by corners
+comes from \cite{Potts}. Friedland and Peled \cite{FP} provide context for the entropy
+calculation. The rank gaps, identification of the leading coefficient and the
+temperature estimates are the contributions of this paper.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Biskup}
+M.~Biskup, \emph{Reflection positivity and phase transitions in lattice spin
+models}, Methods of Contemporary Mathematical Statistical Physics, Lecture
+Notes in Mathematics \textbf{1970}, Springer, 2009, 1--86.
+\href{https://doi.org/10.1007/978-3-540-92796-9_1}{doi:10.1007/978-3-540-92796-9\_1}.
+\bibitem{DS}
+P.~Duncan and B.~Schweinhart, \emph{Topological phases in the plaquette
+random-cluster model and Potts lattice gauge theory}, Comm. Math. Phys.
+\textbf{406} (2025), article 145.
+\href{https://arxiv.org/abs/2207.08339}{arXiv:2207.08339}.
+\bibitem{DS2}
+P.~Duncan and B.~Schweinhart, \emph{Some properties of the plaquette
+random-cluster model}, \href{https://arxiv.org/abs/2406.08043}{arXiv:2406.08043}.
+\bibitem{DS3}
+P.~Duncan and B.~Schweinhart, \emph{A sharp deconfinement transition
+for Potts lattice gauge theory in codimension two},
+\href{https://arxiv.org/abs/2308.07534}{arXiv:2308.07534}.
+\bibitem{FP}
+S.~Friedland and U.~N.~Peled, \emph{Theory of computation of
+multidimensional entropy with an application to the monomer--dimer
+problem}, Adv. Appl. Math. \textbf{34} (2005), 486--522.
+\href{https://doi.org/10.1016/j.aam.2004.08.005}{doi:10.1016/j.aam.2004.08.005}.
+\bibitem{FILS}
+J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon,
+\emph{Phase transitions and reflection positivity. I. General theory and long
+range lattice models}, Comm. Math. Phys. \textbf{62} (1978), 1--34.
+\href{https://doi.org/10.1007/BF01940327}{doi:10.1007/BF01940327}.
+\bibitem{Potts}
+Y.~Shmalo, \emph{Area and perimeter laws for Potts lattice gauge theories
+at large \(q\)}, 2026. \href{https://doi.org/10.5281/zenodo.25738375}{doi:10.5281/zenodo.25738375}.
+\bibitem{MB}
+Y.~Shmalo, \emph{Math Brain}, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{BF}
+Y.~Shmalo, \emph{Brain Framework}, \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,48 @@
+{
+  "D_2": {
+    "binary_internal": 4096,
+    "by_A": {
+      "0": 19116,
+      "4": 714,
+      "6": 1236,
+      "7": 2592,
+      "8": 19116
+    },
+    "color_half_assignments": 4096,
+    "total": 42774
+  },
+  "switch": [
+    {
+      "changed_B": 2,
+      "changed_open": 54,
+      "d": 3,
+      "dimers": 50,
+      "outer_changes": 0,
+      "volume": 100
+    },
+    {
+      "changed_B": 2,
+      "changed_open": 256,
+      "d": 4,
+      "dimers": 250,
+      "outer_changes": 0,
+      "volume": 500
+    },
+    {
+      "changed_B": 2,
+      "changed_open": 1258,
+      "d": 5,
+      "dimers": 1250,
+      "outer_changes": 0,
+      "volume": 2500
+    },
+    {
+      "changed_B": 2,
+      "changed_open": 6260,
+      "d": 6,
+      "dimers": 6250,
+      "outer_changes": 0,
+      "volume": 12500
+    }
+  ]
+}
